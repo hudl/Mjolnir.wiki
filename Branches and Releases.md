@@ -7,7 +7,8 @@ If you want to PR, maybe ask first - if it's standalone and nothing else is goin
 - Create a new PR targeting the `next` branch (i.e. not `master`)
 - Release manager will merge into `next`, adding a link to the merged PR in the `next` PR description
 - Release manager will update the version and changelog in `next`
-- Release manager will merge `next` into `master` and tag the release, building release notes from the PR description
+- Release manager will build the release notes into the PR description
+- Release manager will merge `next` into `master` and tag the release, copying over the release notes
 - Release manager closes any associated Issues and leaves a comment with the release they were included in.
 
 **Release Notes**
