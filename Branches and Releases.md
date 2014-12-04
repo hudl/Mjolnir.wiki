@@ -8,3 +8,10 @@ If you want to PR, maybe ask first - if it's standalone and nothing else is goin
 - Release manager will merge into `next`, adding a link to the merged PR in the `next` PR description
 - Release manager will update the version and changelog in `next`
 - Release manager will merge `next` into `master` and tag the release, building release notes from the PR description
+- Release manager closes any associated Issues and leaves a comment with the release they were included in.
+
+**Release Notes**
+
+- Should be included on the release/tag
+- Should have links to each PR that went into the release
+- Don't necessarily have to link to bugs (the PR will probably have links to them)
