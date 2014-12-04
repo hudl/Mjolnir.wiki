@@ -6,7 +6,8 @@ To test code that has a Command in it, you'll need to initialize the `ConfigProv
 
 ```csharp
 var mock = new Mock<IConfigProvider>();
-// Optional: Mock the behavior of the provider's .Get() to control configuration during tests.
+// Optional: Mock the behavior of the provider's .Get()
+// to control configuration during tests.
 ConfigProvider.UseProvider(mock.Object);
 ```
 
