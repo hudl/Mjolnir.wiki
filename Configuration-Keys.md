@@ -23,7 +23,7 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
     mjolnir.bulkheads.<bulkhead-key>.maxConcurrent
     ```
 
-    <sub>System-wide default. Used if a per-bulkhead configuration isn't configured.</sub>
+    <sub>System-wide default. Used if a per-bulkhead `maxConcurrent` isn't configured.</sub>
     ```
     mjolnir.bulkheads.default.maxConcurrent=10
     ```
@@ -32,13 +32,24 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
 <sup>See also [[Circuit Breakers]].</sup>
 
-mjolnir.breaker.default.minimumOperations=10
+- **Minimum Operations** - a Breaker won't trip until it sees at least this many operations come through in the configured `windowMillis`.
+
+    <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
+    ```
+    mjolnir.breaker.<breaker-key>.minimumOperations
+    ```
+
+    <sub>System-wide default. Used if a per-breaker `minimumOperations` isn't configured.</sub>
+    ```
+    mjolnir.breaker.default.minimumOperations=10
+    ```
+
 mjolnir.breaker.default.thresholdPercentage=50
 mjolnir.breaker.default.trippedDurationMillis=10000
 mjolnir.breaker.default.forceTripped=false
 mjolnir.breaker.default.forceFixed=true
 
-mjolnir.breaker.<breaker-key>.minimumOperations
+
 mjolnir.breaker.<breaker-key>.thresholdPercentage
 mjolnir.breaker.<breaker-key>.trippedDurationMillis
 mjolnir.breaker.<breaker-key>.forceTripped
