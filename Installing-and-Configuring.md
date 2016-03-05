@@ -17,15 +17,7 @@ ConfigProvider.UseProvider(new FileConfigurationProvider(@"c:\path\to", "config-
 Configuration file contents are just `Key=Value` pairs, e.g.:
 
 ```
-mjolnir.command.core-client.GetUser.Timeout=5000
-mjolnir.pools.core-user.threadCount=20
-```
-
-If a specific configuration value (e.g. for a breaker or command) isn't defined, you can also define fallback defaults via config, e.g.:
-
-```
-mjolnir.breaker.default.windowMillis=10000
-mjolnir.pools.default.threadCount=10
+mjolnir.foo.bar.baz=5000
 ```
 
 See [[Configuration Keys]] for available timeout, bulkhead, breaker, and other keys.
