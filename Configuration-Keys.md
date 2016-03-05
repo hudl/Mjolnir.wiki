@@ -10,16 +10,16 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 <sup>See also [[Timeouts and Cancellation]].</sup>
 
-- **Global Ignore** - Timeouts can be globally ignored. Only recommended for use in local/testing environments.
-
-    ```
-    mjolnir.ignoreTimeouts=false
-    ```
-
 - **Per-Command Timeout** - Timeouts are configurable per-command. See [[Command Names]] to understand how the `command-name` component is generated from the Command's group and class name.
 
     ```
     mjolnir.command.<command-name>.Timeout=2000
+    ```
+
+- **Global Ignore** - Timeouts can be globally ignored. Only recommended for use in local/testing environments.
+
+    ```
+    mjolnir.ignoreTimeouts=false
     ```
 
 ### Configuring Bulkheads
