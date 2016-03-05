@@ -72,7 +72,7 @@ base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeou
 - `breakerKey` is how you group sets of Commands together under the same breaker. Commands using the same breaker will use the same error counters and state, and will essentially "fail together" when the Circuit Breaker trips. It makes sense to group Commands that share the same dependencies together.
 - `bulkheadKey` is similar to `breakerKey`, but for Bulkheads. Commands in the same Bulkhead will "fail together" when the Bulkhead is full.
 - `isolationKey` lets you use the same key for both the `breakerKey` and `bulkheadKey`. This is fairly common.
-- `defaultTimeout` is a catch-all timeout that's used if a more specific timeout isn't found. It's normally superseded by a dynamically-configured timeout or a value passed in at invocation time.
+- `defaultTimeout` is a catch-all timeout that's used if a more specific timeout isn't found when the Command is invoked. It's normally superseded by a dynamically-configured timeout or a value passed in at invocation time.
 
 ### Invoking a Command
 
