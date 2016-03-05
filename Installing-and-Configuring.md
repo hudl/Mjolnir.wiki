@@ -1,4 +1,4 @@
-Installation is fairly minimal - just grab Hudl.Mjolnir from [nuget.org](nuget.org) using your Package Manager GUI or Console.
+Installation is fairly minimal - just grab Hudl.Mjolnir from [nuget.org](http://www.nuget.org) using your Package Manager GUI or Console.
 
 Mjolnir needs you to specify a configuration provider. The `ConfigurableValue`s within the app all have sensible defaults, but you'll want to adjust them after observing how your application behaves.
 
