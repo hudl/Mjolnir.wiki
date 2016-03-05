@@ -58,7 +58,7 @@ Configuration must be initialized on application start. See [[Installing and Con
 
     <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
-    mjolnir.metrics.<breaker-key>.windowMillis=10
+    mjolnir.metrics.<breaker-key>.windowMillis=30000
     ```
 
     <sub>System-wide default. Used if a per-breaker `windowMillis` isn't configured.</sub>
