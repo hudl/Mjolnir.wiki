@@ -6,17 +6,27 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 Timeouts are configurable per-command. See [[Command Names]] to understand how the `command-name` component is generated from the Command's group and class name.
 
-```
-mjolnir.command.<command-name>.Timeout=2000
-```
+- **Per-Command Timeout**
+
+    ```
+    mjolnir.command.<command-name>.Timeout=2000
+    ```
 
 ### Configuring Bulkheads
 
 <sup>See also [[Bulkheads]].</sup>
 
-mjolnir.bulkheads.default.maxConcurrent=10
+- **Bulkhead Size** - the number of Commands that can execute in the Bulkhead concurrently before subsequent Command attempts are rejected.
 
-mjolnir.bulkheads.<bulkhead-key>.maxConcurrent
+    <sub>Per-bulkhead configuration. `bulkhead-key` is the argument passed to the Command constructor.</sub>
+    ```
+    mjolnir.bulkheads.<bulkhead-key>.maxConcurrent
+    ```
+
+    <sub>System-wide default. Used if a per-bulkhead configuration isn't configured.</sub>
+    ```
+    mjolnir.bulkheads.default.maxConcurrent=10
+    ```
 
 ### Configuring Circuit Breakers
 
