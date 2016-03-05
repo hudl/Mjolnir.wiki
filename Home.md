@@ -4,8 +4,6 @@
 
 -----
 
-# Mjolnir
-
 [![](https://img.shields.io/badge/hudl-OSS-orange.svg)](http://hudl.github.io/)
 
 When bad things like network issues or resource exhaustion happen (and they will!), Mjolnir helps you
@@ -15,12 +13,4 @@ When bad things like network issues or resource exhaustion happen (and they will
 
 Mjolnir is modeled after Netflix's awesome [Hystrix](https://github.com/Netflix/Hystrix) library. Some components are ports, but much of it has been written using C#- and .NET-specific features (e.g. `async/await`, `CancellationToken`s).
 
-# Table of Contents
-
-- [[When to Use]]
-- [[Installing and Configuring]]
-- [[Commands]]
-- [[Timeouts and Cancellation]]
-- [[Bulkheads]]
-- [[Circuit Breakers]]
-- [[Fallbacks]]
+See the **Table of Contents** sidebar (on the right) for documentation.
