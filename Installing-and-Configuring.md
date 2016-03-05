@@ -53,7 +53,7 @@ using Hudl.Mjolnir.External;
 CommandContext.MetricEvents = new MyMetricsHandler();
 ```
 
-You'll want to set `CommandContext.MetricEvents` early on application startup; breakers and bulkheads will cache their metrics implementations, and won't pick up a new one if you set it after they've been created.
+Set `CommandContext.MetricEvents` early on application startup; breakers and bulkheads will cache their metrics implementations, and won't pick up a new one if you set it after they've been created.
 
 ### SmartThreadPool dependency
 
