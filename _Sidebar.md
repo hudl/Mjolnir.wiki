@@ -1,4 +1,5 @@
 **Table of Contents**
+- [[Home]]
 - [[When to Use]]
 - [[Installing and Configuring]]
 - [[Commands]]
