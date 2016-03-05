@@ -70,6 +70,7 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
     mjolnir.breaker.<breaker-key>.thresholdPercentage=50
     ```
 
+    <sub>System-wide default. Used if a per-breaker `thresholdPercentage` isn't configured.</sub>
     ```
     mjolnir.breaker.default.thresholdPercentage=50
     ```
@@ -78,9 +79,10 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
     <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
-    mjolnir.breaker.<breaker-key>.trippedDurationMillis
+    mjolnir.breaker.<breaker-key>.trippedDurationMillis=10000
     ```
 
+    <sub>System-wide default. Used if a per-breaker `trippedDurationMillis` isn't configured.</sub>
     ```
     mjolnir.breaker.default.trippedDurationMillis=10000
     ```
@@ -93,6 +95,7 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
     mjolnir.breaker.<breaker-key>.forceFixed=false
     ```
 
+    <sub>System-wide default. Used if a per-breaker `forceTripped`/`forceFixed` isn't configured.</sub>
     ```
     mjolnir.breaker.default.forceTripped=false
     mjolnir.breaker.default.forceFixed=false
