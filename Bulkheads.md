@@ -7,4 +7,4 @@
 
 
 =====
-&laquo; [[Commands]] &bull; [[Bulkheads]] &raquo;
+&laquo; [[Timeouts and Cancellation]] &bull; [[Circuit Breakers]] &raquo;
