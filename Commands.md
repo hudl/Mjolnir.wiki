@@ -12,7 +12,7 @@ You wrap your [[potentially-dangerous code|When to Use]] by extending one of two
 
 ### Extending `SyncCommand` or `AsyncCommand`
 
-Here's an example of a synchronous Command that uses AWSSDK to communicate with the S3 API to see if a file exists.
+Here's an example of a synchronous Command that uses the AWSSDK to communicate with the S3 API to see if a file exists.
 
 ```csharp
 class S3FileExistsCommand : SyncCommand<bool>
