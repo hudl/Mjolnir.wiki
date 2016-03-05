@@ -10,7 +10,7 @@ Every command supports cancellation using a [CancellationToken](http://msdn.micr
 
 **Timeout Precedence**
 
-There are several places a timeout can be set. Here's the order they're used; look at this as a series of fallbacks.
+There are several places a timeout can be set. Here's the order they're used if set.
 
 - Invocation Timeout
 
