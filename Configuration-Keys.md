@@ -32,11 +32,23 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
 <sup>See also [[Circuit Breakers]].</sup>
 
+- **Counting Window** - A Breakers monitors error counts within a short, non-rolling window of time, resetting counts when the window ends.
+
+    <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
+    ```
+    mjolnir.metrics.<breaker-key>.windowMillis=10
+    ```
+
+    <sub>System-wide default. Used if a per-breaker `windowMillis` isn't configured.</sub>
+    ```
+    mjolnir.metrics.default.windowMillis=30000
+    ```
+
 - **Minimum Operations** - a Breaker won't trip until it sees at least this many operations come through in the configured `windowMillis`.
 
     <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
-    mjolnir.breaker.<breaker-key>.minimumOperations
+    mjolnir.breaker.<breaker-key>.minimumOperations=10
     ```
 
     <sub>System-wide default. Used if a per-breaker `minimumOperations` isn't configured.</sub>
@@ -44,22 +56,45 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
     mjolnir.breaker.default.minimumOperations=10
     ```
 
-mjolnir.breaker.default.thresholdPercentage=50
-mjolnir.breaker.default.trippedDurationMillis=10000
-mjolnir.breaker.default.forceTripped=false
-mjolnir.breaker.default.forceFixed=true
+- **Threshold Percentage** - If the error rate within the window meets or exceeds this percentage, the Breaker will trip.
 
+    ```
+    mjolnir.breaker.<breaker-key>.thresholdPercentage=50
+    ```
 
-mjolnir.breaker.<breaker-key>.thresholdPercentage
-mjolnir.breaker.<breaker-key>.trippedDurationMillis
-mjolnir.breaker.<breaker-key>.forceTripped
-mjolnir.breaker.<breaker-key>.forceFixed
+    ```
+    mjolnir.breaker.default.thresholdPercentage=50
+    ```
 
-mjolnir.metrics.default.windowMillis=30000
-mjolnir.metrics.default.snapshotTtlMillis=1000
+- **Tripped Duration** - When the Breaker trips, it will wait this long before attempting a test operation to see if it should close and fix itself.
 
-mjolnir.metrics.<breaker-key>.windowMillis
-mjolnir.metrics.<breaker-key>.snapshotTtlMillis
+    ```
+    mjolnir.breaker.<breaker-key>.trippedDurationMillis
+    ```
+
+    ```
+    mjolnir.breaker.default.trippedDurationMillis=10000
+    ```
+
+- **Force Tripped** - Forces a Breaker tripped (open), regardless of its current error count. This takes precedence over `forceFixed` if both `forceTripped` and `forceFixed` are `true`.
+
+    ```
+    mjolnir.breaker.<breaker-key>.forceTripped
+    ```
+
+    ```
+    mjolnir.breaker.default.forceTripped=false
+    ```
+
+- **Force Fixed** - Forces a Breaker fixed (closed), regardless of its current error count.
+
+    ```
+    mjolnir.breaker.<breaker-key>.forceFixed
+    ```
+
+    ```
+    mjolnir.breaker.default.forceFixed=true
+    ```
 
 ### Other Configuration
 
