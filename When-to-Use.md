@@ -1,5 +1,3 @@
-# When To Use
-
 Mjolnir works best with **I/O dependencies**. Things like:
 - Network calls between microservices.
 - Interaction with dependent systems like caches, queues, and search indexes.
