@@ -2,7 +2,7 @@ Installation is fairly minimal - just grab Hudl.Mjolnir from [nuget.org](http://
 
 Mjolnir needs you to specify a configuration provider. The `ConfigurableValue`s within the app all have sensible defaults, but you'll want to adjust them after observing how your application behaves.
 
-**Configuration**
+### Initializing the Default File Configuration Provider
 
 Mjolnir ships with a configuration provider implementation that can read configuration values from a file; set the provider on application startup (before you use any Commands):
 
@@ -32,7 +32,7 @@ See [[Configuration Keys]] for available timeout, bulkhead, breaker, and other k
 
 If you don't set a configuration provider, default values (defined in the code) will be used for everything in Mjolnir (which isn't ideal, because you'll want to tune components and commands for your application).
 
-**Metrics/Stats**
+### Metrics/Stats
 
 You can also inject your own metrics handler. We typically use [Riemann](http://riemann.io/), but other services like [statsd](https://github.com/etsy/statsd/) should work well, also.
 
@@ -53,7 +53,7 @@ You'll want to set `CommandContext.Stats` early on application startup; breakers
 
 See [the list of available metrics](Hudl.Mjolnir/External/stats-list.md).
 
-**SmartThreadPool dependency**
+### SmartThreadPool dependency
 
 Mjolnir uses SmartThreadPool, but has to package and reference it directly. See [Issue #16](https://github.com/hudl/Mjolnir/issues/16).
 
