@@ -12,7 +12,7 @@ To prevent this, Commands are grouped into Bulkheads. When the Bulkhead is at ca
 
 ### Implementation
 
-Bulkheads are implemented using a counting semaphore. [[Prior versions|v2.5.0 and Earlier]] of Mjolnir used thread pools for Bulkheads, but version 2.6.0 replaced them with semaphores to reduce complexity and help to get away from a [problematic SmartThreadPool dependency](https://github.com/hudl/Mjolnir/issues/16). See the [[2.6.0 Release Notes]] for more information.
+Bulkheads are implemented using a counting semaphore. [[Prior versions|v2.5.0 and Earlier]] of Mjolnir used thread pools for Bulkheads, but the newer Command API introduced in v2.6.0 replaced them with semaphores to reduce complexity and overhead, and help to get away from a [problematic SmartThreadPool dependency](https://github.com/hudl/Mjolnir/issues/16). See the [[v2.6.0 Release Notes]] for more information.
 
 ### Configuration
 
