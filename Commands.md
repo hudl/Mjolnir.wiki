@@ -19,6 +19,7 @@ class S3FileExistsCommand : SyncCommand<bool>
         : base("s3", "s3-read", TimeSpan.FromSeconds(5))
     {
         _client = client;
+        // other validation
         _bucketName = bucketName;
         _fileName = fileName;
     }
