@@ -118,7 +118,9 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 ### Other Configuration
 
+- **Gauge Metric Intervals** - If using an `IMetricEvents` implementation, these are the intervals that gauges are fired for their respective components.
 
-
-mjolnir.bulkheadConfigGaugeIntervalMillis=60000
-mjolnir.breakerConfigGaugeIntervalMillis=60000
+    ```
+    mjolnir.bulkheadConfigGaugeIntervalMillis=60000
+    mjolnir.breakerConfigGaugeIntervalMillis=60000
+    ```
