@@ -14,3 +14,6 @@ When bad things like network issues or resource exhaustion happen (and they will
 Mjolnir is modeled after Netflix's awesome [Hystrix](https://github.com/Netflix/Hystrix) library. Some components are ports, but much of it has been written using C#- and .NET-specific features (e.g. `async/await`, `CancellationToken`s).
 
 See the **Table of Contents** sidebar (on the right) for documentation.
+
+=====
+[[When to Use]] &raquo;
