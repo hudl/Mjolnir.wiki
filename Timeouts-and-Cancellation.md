@@ -12,13 +12,15 @@ Every command supports cancellation using a [CancellationToken](http://msdn.micr
 
 There are several places a timeout can be set. Here's the order they're used if set.
 
-- Invocation Timeout
+- Invocation Timeout *or* Invocation `CancellationToken`
 
     This is passed into the `Invoke` method when invoking the Command. Example:
 
     ```csharp
     var result = await invoker.InvokeReturnAsync(command, 2000); // Timeout = 2000ms
     ```
+
+    Another overload is available that takes a `CancellationToken` instead of a `long` timeout.
 
 - Configured Timeout
 
