@@ -6,7 +6,6 @@
 - [[Timeouts and Cancellation]]
 - [[Bulkheads]]
 - [[Circuit Breakers]]
-- [[Fallbacks]]
 
 **Resources**
 - [[Configuration Keys]]
