@@ -32,6 +32,8 @@ There are several places a timeout can be set. Here's the order they're used if 
 
     The third and fourth components of the configuration key are the [[Command Name|Command Names]].
 
+    **Note:** The configuration key changed slightly in version 2.6.0. In prior versions, the configuration key was `command.<group-name>.<class-name>.Timeout`; version 2.6.0 added `mjolnir.` to the beginning of the string. Implementations using the older (pre-2.6.0) `Command` base class will still use the old config, but if you're porting Commands over to the new 2.6.0+ `SyncCommand`/`AsyncCommand` base classes, you'll need to update your configured timeouts.
+
 - Constructor Timeout
 
     The value passed as a constructor argument to the base `SyncCommand` or `AsyncCommand` class. For example:
