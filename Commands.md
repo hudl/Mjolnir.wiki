@@ -8,7 +8,7 @@ You wrap your [[potentially-dangerous code|When to Use]] by extending one of two
 
 Here's an example of a synchronous Command that uses AWSSDK to communicate with the S3 API to see if a file exists.
 
-```
+```csharp
 class S3FileExistsCommand : SyncCommand<bool>
 {
     private readonly IS3Client _client;
@@ -31,9 +31,9 @@ class S3FileExistsCommand : SyncCommand<bool>
 }
 ```
 
-Here's the equivalent asynchronous version.
+Here's the equivalent asynchronous implementation.
 
-```
+```csharp
 class S3FileExistsAsyncCommand : AsyncCommand<bool>
 {
     private readonly IS3AsyncClient _client;
@@ -55,6 +55,24 @@ class S3FileExistsAsyncCommand : AsyncCommand<bool>
     }
 }
 ```
+
+Let's dig into those a bit.
+
+**Constructor**
+
+The base classes provide two constructors:
+
+```csharp
+base(string group, string isolationKey, TimeSpan defaultTimeout)
+// or
+base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeout)
+```
+
+- `group` is a logical grouping, and doesn't have much bearing on functionality. It's used in configuration keys and logging, and mainly helps namespace Commands as an identifier. Most of the time, all Commands in a package or domain will share the same group (in this case, `"s3"`).
+- `breakerKey` is how you group sets of Commands together under the same breaker. Commands using the same breaker will use the same error counters and breaker state, and will essentially "fail together" when the Breaker trips. It makes sense to group Commands that share the same dependencies together.
+- `bulkheadKey` is similar to `breakerKey`, but for bulkheads. Commands in the same Bulkhead will "fail together" when the Bulkhead is full.
+- `isolationKey` lets you use the same key for both the `breakerKey` and `bulkheadKey`. This is fairly common.
+- `defaultTimeout` is a catch-all timeout that's used if a more specific timeout isn't found. It's normally superseded by a dynamically-configured timeout or a value passed in at invocation time.
 
 ### Invoking a Command
 
