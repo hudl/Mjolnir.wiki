@@ -4,7 +4,11 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 <sup>See [[Timeouts and Cancellation]].</sup>
 
+Timeouts are configurable per-command. See [[Command Names]] to understand how the `command-name` component is generated from the Command's group and class name.
+
+```
 mjolnir.command.<command-name>.Timeout=2000
+```
 
 ### Configuring Bulkheads
 
