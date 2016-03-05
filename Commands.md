@@ -80,6 +80,12 @@ base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeou
 - `isolationKey` lets you use the same key for both the `breakerKey` and `bulkheadKey`. This is fairly common.
 - `defaultTimeout` is a catch-all timeout that's used if a more specific timeout isn't found when the Command is invoked. It's normally superseded by a dynamically-configured timeout or a value passed in at invocation time.
 
+**Execute / ExecuteAsync Methods**
+
+The Execute method is where your critical code goes. A `CancellationToken` is provided for [cooperative cancellation](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) - it's your responsibility to pass the token down into network calls, or to check for cancellation periodically if you're looping.
+
+Any `Exception` thrown from the Execute method will count as a failure to the Circuit Breaker being used for the Command. If you'd like to omit certain Exception types from being counted, see [[Whitelisting Exceptions]]. This is useful for errors like `ArgumentException`s, which aren't typically an I/O error and are more likely a bug in the calling code.
+
 ### Invoking a Command
 
 Commands are run by passing them to a [[`CommandInvoker`]]. You can construct a new `CommandInvoker` or use a shared invoker provided by `CommandContext.CommandInvoker`. The default `CommandInvoker` implements an `ICommandInvoker` interface, so it's fairly easy to inject during testing.
