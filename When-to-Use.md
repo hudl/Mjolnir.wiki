@@ -9,4 +9,4 @@ To isolate these dependencies, you wrap them in a Mjolnir [[Command|Commands]] a
 Mjolnir isn't optimized for dependencies are potentially CPU-bound. While it might help, it simply doesn't isolate them as well. Hudl's architecture has a [different set of systems](http://public.hudl.com/bits/archives/2014/11/12/queuing-up-heavy-tasks-to-an-autoscaling-worker-farm/) that handle CPU-bound work.
 
 
-<< [[Home]] | [[Installing and Configuring]] &raquo;
+&laquo; [[Home]] | [[Installing and Configuring]] &raquo;
