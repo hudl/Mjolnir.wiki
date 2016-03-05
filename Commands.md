@@ -122,6 +122,29 @@ else
 }
 ```
 
+<sub>*Asynchronous Command, errors re-thrown.*</sub>
+```csharp
+var invoker = new CommandInvoker()
+var command = new S3FileExistsAsyncCommand(_client, "static-content", "foo.txt");
+
+var exists = await invoker.InvokeThrowAsync(command);
+```
+
+<sub>*Asynchronous Command, errors wrapped.*</sub>
+```csharp
+var invoker = new CommandInvoker()
+var command = new S3FileExistsAsyncCommand(_client, "static-content", "foo.txt");
+
+var result = await invoker.InvokeReturnAsync(command);
+if (result.WasSuccess)
+{
+    var exists = result.Value;
+}
+else
+{
+    // Handle error gracefully.
+}
+```
 <sup>TODO Link off to the original documentation for Command, but make it clear that it's deprecated.</sup>
 <sup>TODO Find a place to put `[Command]` documentation</sup>
 
