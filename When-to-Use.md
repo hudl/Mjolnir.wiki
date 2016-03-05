@@ -1,10 +1,6 @@
 # When To Use
 
-What dangerous code might you wrap in a Mjolnir [Command](#commands)?
-- Network operations (inter-cluster, database, cache, search, etc.).
-- Operations that use files or read/write from/to disk.
-
-Mjolnir works best with I/O-bound dependencies. Things like:
+Mjolnir works best with **I/O dependencies**. Things like:
 - Network calls between microservices.
 - Interaction with dependent systems like caches, queues, and search indexes.
 - HTTP calls to third-party systems like analytics services, cloud APIs, and payment processors.
