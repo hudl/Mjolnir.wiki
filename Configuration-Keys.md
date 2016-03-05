@@ -32,6 +32,13 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
 <sup>See also [[Circuit Breakers]].</sup>
 
+- **Global Enable/Disable** - Circuit Breakers can be globally disabled.
+
+    <sub>Global on/off toggle for Circuit Breakers. Default is enabled.</sub>
+    ```
+    mjolnir.useCircuitBreakers=true
+    ```
+
 - **Counting Window** - A Breakers monitors error counts within a short, non-rolling window of time, resetting counts when the window ends.
 
     <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
@@ -58,6 +65,7 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
 - **Threshold Percentage** - If the error rate within the window meets or exceeds this percentage, the Breaker will trip.
 
+    <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
     mjolnir.breaker.<breaker-key>.thresholdPercentage=50
     ```
@@ -68,6 +76,7 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
 
 - **Tripped Duration** - When the Breaker trips, it will wait this long before attempting a test operation to see if it should close and fix itself.
 
+    <sub>Per-breaker configuration. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
     mjolnir.breaker.<breaker-key>.trippedDurationMillis
     ```
@@ -76,29 +85,22 @@ Timeouts are configurable per-command. See [[Command Names]] to understand how t
     mjolnir.breaker.default.trippedDurationMillis=10000
     ```
 
-- **Force Tripped** - Forces a Breaker tripped (open), regardless of its current error count. This takes precedence over `forceFixed` if both `forceTripped` and `forceFixed` are `true`.
+- **Force Tripped/Fixed** - Forces a Breaker tripped (open) or fixed (closed), regardless of its current error count. If both are `true`, the Breaker will be tripped.
 
+    <sub>Per-breaker configurations. `breaker-key` is the argument passed to the Command constructor.</sub>
     ```
-    mjolnir.breaker.<breaker-key>.forceTripped
+    mjolnir.breaker.<breaker-key>.forceTripped=false
+    mjolnir.breaker.<breaker-key>.forceFixed=false
     ```
 
     ```
     mjolnir.breaker.default.forceTripped=false
-    ```
-
-- **Force Fixed** - Forces a Breaker fixed (closed), regardless of its current error count.
-
-    ```
-    mjolnir.breaker.<breaker-key>.forceFixed
-    ```
-
-    ```
-    mjolnir.breaker.default.forceFixed=true
+    mjolnir.breaker.default.forceFixed=false
     ```
 
 ### Other Configuration
 
-mjolnir.useCircuitBreakers=true
+
 mjolnir.ignoreTimeouts=false
 mjolnir.bulkheadConfigGaugeIntervalMillis=60000
 mjolnir.breakerConfigGaugeIntervalMillis=60000
