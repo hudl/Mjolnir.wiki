@@ -92,16 +92,29 @@ The `Return` variants will catch and wrap Exceptions, preferring to always retur
 
 Usage examples:
 
-*Synchronous Command, errors re-thrown.*
+<sub>*Synchronous Command, errors re-thrown.*</sub>
 ```csharp
 var invoker = new CommandInvoker()
 var command = new S3FileExistsCommand(_client, "static-content", "foo.txt");
 
 var exists = invoker.InvokeThrow(command);
-
 ```
 
+<sub>*Synchronous Command, errors wrapped.*</sub>
+```csharp
+var invoker = new CommandInvoker()
+var command = new S3FileExistsCommand(_client, "static-content", "foo.txt");
 
+var result = invoker.InvokeReturn(command);
+if (result.WasSuccess)
+{
+    var exists = result.Value;
+}
+else
+{
+    // Handle error gracefully.
+}
+```
 
 <sup>TODO Link off to the original documentation for Command, but make it clear that it's deprecated.</sup>
 <sup>TODO Find a place to put `[Command]` documentation</sup>
