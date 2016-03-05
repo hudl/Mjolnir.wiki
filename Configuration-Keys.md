@@ -1,0 +1,38 @@
+Configuration must be initialized on application start. See [[Installing and Configuring]].
+
+### Configuring Timeouts
+
+mjolnir.command.<command-name>.Timeout=2000
+
+### Configuring Bulkheads
+
+mjolnir.bulkheads.default.maxConcurrent=10
+
+mjolnir.bulkheads.<bulkhead-key>.maxConcurrent
+
+### Configuring Circuit Breakers
+
+mjolnir.breaker.default.minimumOperations=10
+mjolnir.breaker.default.thresholdPercentage=50
+mjolnir.breaker.default.trippedDurationMillis=10000
+mjolnir.breaker.default.forceTripped=false
+mjolnir.breaker.default.forceFixed=true
+
+mjolnir.breaker.<breaker-key>.minimumOperations
+mjolnir.breaker.<breaker-key>.thresholdPercentage
+mjolnir.breaker.<breaker-key>.trippedDurationMillis
+mjolnir.breaker.<breaker-key>.forceTripped
+mjolnir.breaker.<breaker-key>.forceFixed
+
+mjolnir.metrics.default.windowMillis=30000
+mjolnir.metrics.default.snapshotTtlMillis=1000
+
+mjolnir.metrics.<breaker-key>.windowMillis
+mjolnir.metrics.<breaker-key>.snapshotTtlMillis
+
+### Other Configuration
+
+mjolnir.useCircuitBreakers=true
+mjolnir.ignoreTimeouts=false
+mjolnir.bulkheadConfigGaugeIntervalMillis=60000
+mjolnir.breakerConfigGaugeIntervalMillis=60000
