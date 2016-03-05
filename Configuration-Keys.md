@@ -16,6 +16,12 @@ Configuration must be initialized on application start. See [[Installing and Con
     mjolnir.command.<command-name>.Timeout=2000
     ```
 
+    A Command class called `FileExistsInS3Command` with the command group `s3` would use the configuration:
+
+    ```
+    mjolnir.command.s3.FileExistsInS3.Timeout=2000
+    ```
+
 - **Global Ignore** - Timeouts can be globally ignored. Only recommended for use in local/testing environments.
 
     ```
