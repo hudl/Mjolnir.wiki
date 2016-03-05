@@ -6,7 +6,7 @@
 
 Every command supports cancellation using a [CancellationToken](http://msdn.microsoft.com/en-us/library/system.threading.cancellationtoken(v=vs.110).aspx).
 
-[Cancellation is cooperative.](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) Mjolnir **will not** terminate/abort threads when the timeout is reached. Instead, it relies on implementations to use the `CancellationToken` or pass it through to things that support it (e.g. network operations). `Command`'s `Execute(CancellationToken token) and `ExecuteAsync(CancellationToken token)` receive the token as an argument for this reason.
+[Cancellation is cooperative.](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) Mjolnir **will not** terminate/abort threads when the timeout is reached. Instead, it relies on implementations to use the `CancellationToken` or pass it through to things that support it (e.g. network operations). `Command`'s `Execute(CancellationToken token)` and `ExecuteAsync(CancellationToken token)` receive the token as an argument for this reason.
 
 **Timeout Precedence**
 
