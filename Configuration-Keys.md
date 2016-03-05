@@ -20,7 +20,7 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 <sup>See also [[Bulkheads]].</sup>
 
-- **Bulkhead Size** - the number of Commands that can execute in the Bulkhead concurrently before subsequent Command attempts are rejected.
+- **Bulkhead Maximum** - The number of Commands that can execute in the Bulkhead concurrently before subsequent Command attempts are rejected.
 
     <sub>Per-bulkhead configuration. `bulkhead-key` is the argument passed to the Command constructor.</sub>
     ```
