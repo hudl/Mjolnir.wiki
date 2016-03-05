@@ -32,13 +32,25 @@ See [[Configuration Keys]] for available timeout, bulkhead, breaker, and other k
 
 If you don't set a configuration provider, default values (defined in the code) will be used for everything in Mjolnir (which isn't ideal, because you'll want to tune components and commands for your application).
 
-### Metrics/Stats
+### Hooking into Metric Events
 
-You can also inject your own metrics handler. We typically use [Riemann](http://riemann.io/), but other services like [statsd](https://github.com/etsy/statsd/) should work well, also.
+You can also inject a metrics implementation to capture events of importance. We use [Riemann](http://riemann.io/), but other clients (e.g. [statsd](https://github.com/etsy/statsd/)) should work well, also. The following events are fired:
 
-You'll need to implement [`Hudl.Mjolnir.External.IStats`](Hudl.Mjolnir/External/IStats.cs) and set it on [`CommandContext`](Hudl.Mjolnir/Command/CommandContext.cs#L33).
+- CommandInvoked
+- EnterBulkhead
+- LeaveBulkhead
+- RejectedByBulkhead
+- BulkheadConfigGauge
+- BreakerTripped
+- BreakerFixed
+- RejectedByBreaker
+- BreakerSuccessCount
+- BreakerFailureCount
+- BreakerConfigGauge
 
-<sup>TODO metrics vs. stats. consider nuking stats here and just doing metrics.</sup>
+<sub>*More details are available in the doc comments for `IMetricEvents`.*</sub>
+
+You'll need to implement [`Hudl.Mjolnir.External.IMetricEvents`](Hudl.Mjolnir/External/IMetricEvents.cs) and set it on [`CommandContext`](Hudl.Mjolnir/Command/CommandContext.cs#L33).
 
 ```csharp
 using Hudl.Mjolnir;
@@ -46,12 +58,10 @@ using Hudl.Mjolnir.External;
 
 //...
 
-CommandContext.Stats = new MyStats();
+CommandContext.MetricEvents = new MyMetricsHandler();
 ```
 
-You'll want to set `CommandContext.Stats` early on application startup; breakers and pools will cache their stats implementations, and won't pick up a new one if you set it after they've been created.
-
-See [the list of available metrics](Hudl.Mjolnir/External/stats-list.md).
+You'll want to set `CommandContext.MetricEvents` early on application startup; breakers and bulkheads will cache their metrics implementations, and won't pick up a new one if you set it after they've been created.
 
 ### SmartThreadPool dependency
 
