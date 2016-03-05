@@ -12,13 +12,13 @@ Every command supports cancellation using a [CancellationToken](http://msdn.micr
 
 There are several places a timeout can be set. Here's the order they're used; look at this as a series of fallbacks.
 
-*Invocation Timeout*
+- *Invocation Timeout*
 
-This is passed into the `Invoke` method when invoking the Command. Example:
+    This is passed into the `Invoke` method when invoking the Command. Example:
 
-```csharp
-var result = await invoker.InvokeReturnAsync(command, 2000); // Timeout = 2000ms
-```
+    ```csharp
+    var result = await invoker.InvokeReturnAsync(command, 2000); // Timeout = 2000ms
+    ```
 
 *Configured Timeout*
 
