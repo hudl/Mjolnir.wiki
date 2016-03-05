@@ -82,7 +82,25 @@ base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeou
 
 ### Invoking a Command
 
-TODO example(s), explain throw/return. Encourage unwrapping early.
+Commands are run by passing them to a [[`CommandInvoker`]]. You can construct a new `CommandInvoker` or use a shared invoker provided by `CommandContext.CommandInvoker`. The default `CommandInvoker` implements an `ICommandInvoker` interface, so it's fairly easy to inject during testing.
+
+The `Invoke*()` methods on the invoker have two variants targeted at how exceptions should be handled: `Throw` and `Return`.
+
+The `Throw` variants will re-throw exceptions that occur during invocation.
+
+The `Return` variants will catch and wrap Exceptions, preferring to always return a result to the caller (even when errors occur). Since Mjolnir's intent is to introduce fast failure to avoid failure cascading in unpredictable ways, it's useful for callers to handle that failure in ways beyond just re-throwing the exception upward. This could be handled by the caller using `try/catch`, but baking it into the Mjolnir API helps callers realize that they need to **think about failure** and make conscious decisions about how to handle it.
+
+Usage examples:
+
+*Synchronous Command, errors re-thrown.*
+```csharp
+var invoker = new CommandInvoker()
+var command = new S3FileExistsCommand(_client, "static-content", "foo.txt");
+
+var exists = invoker.InvokeThrow(command);
+
+```
+
 
 
 <sup>TODO Link off to the original documentation for Command, but make it clear that it's deprecated.</sup>
