@@ -17,8 +17,8 @@ Mjolnir is modeled after Netflix's awesome [Hystrix](https://github.com/Netflix/
 
 # Table of Contents
 
-- [[When to Use|When to Use]]
-- Installing and Configuring
+- [[When to Use]]
+- [[Installing and Configuring]]
 - Commands
 - Timeouts and Cancellation
 - Bulkheads
