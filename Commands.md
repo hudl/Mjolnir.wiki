@@ -90,7 +90,7 @@ The `Throw` variants will re-throw exceptions that occur during invocation.
 
 The `Return` variants will catch and wrap Exceptions, preferring to always return a result to the caller (even when errors occur). Since Mjolnir's intent is to introduce fast failure to avoid failure cascading in unpredictable ways, it's useful for callers to handle that failure in ways beyond just re-throwing the exception upward. This could be handled by the caller using `try/catch`, but baking it into the Mjolnir API helps callers realize that they need to **think about failure** and make conscious decisions about how to handle it.
 
-Usage examples:
+**Examples**
 
 <sub>*Synchronous Command, errors re-thrown.*</sub>
 ```csharp
