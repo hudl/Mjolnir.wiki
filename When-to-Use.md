@@ -10,4 +10,4 @@ Mjolnir isn't optimized for dependencies are potentially CPU-bound. While it mig
 
 
 =====
-&laquo; [[Home]] | [[Installing and Configuring]] &raquo;
+&laquo; <sup>Prev</sup> [[Home]] | [[Installing and Configuring]] <sup>Next</sup> &raquo;
