@@ -2,7 +2,7 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 ### Configuring Timeouts
 
-<sup>See [[Timeouts and Cancellation]].</sup>
+<sup>See also [[Timeouts and Cancellation]].</sup>
 
 Timeouts are configurable per-command. See [[Command Names]] to understand how the `command-name` component is generated from the Command's group and class name.
 
@@ -12,7 +12,7 @@ mjolnir.command.<command-name>.Timeout=2000
 
 ### Configuring Bulkheads
 
-<sup>See [[Bulkheads]].</sup>
+<sup>See also [[Bulkheads]].</sup>
 
 mjolnir.bulkheads.default.maxConcurrent=10
 
@@ -20,7 +20,7 @@ mjolnir.bulkheads.<bulkhead-key>.maxConcurrent
 
 ### Configuring Circuit Breakers
 
-<sup>See [[Circuit Breakers]].</sup>
+<sup>See also [[Circuit Breakers]].</sup>
 
 mjolnir.breaker.default.minimumOperations=10
 mjolnir.breaker.default.thresholdPercentage=50
