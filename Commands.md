@@ -82,7 +82,7 @@ base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeou
 
 **Execute / ExecuteAsync Methods**
 
-The Execute method is where your critical code goes. A `CancellationToken` is provided for [cooperative cancellation](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) - it's your responsibility to pass the token down into network calls, or to check for cancellation periodically if you're looping.
+The Execute method is where your critical code goes. A `CancellationToken` is provided for [cooperative cancellation](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) - **it's your responsibility to pass the token down into methods that support it** (like HTTP client calls), or to check for cancellation periodically if you're looping.
 
 Any `Exception` thrown from the Execute method will count as a failure to the Circuit Breaker being used for the Command. If you'd like to omit certain Exception types from being counted, see [[Whitelisting Exceptions]]. This is useful for errors like `ArgumentException`s, which aren't typically an I/O error and are more likely a bug in the calling code.
 
