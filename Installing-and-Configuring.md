@@ -42,7 +42,7 @@ You can also inject a metrics implementation to capture events of importance. We
 
 <sub>*More details are available in the doc comments for `IMetricEvents`.*</sub>
 
-You'll need to implement [[`Hudl.Mjolnir.External.IMetricEvents`]] and set it on [`CommandContext`](Hudl.Mjolnir/Command/CommandContext.cs#L33).
+You'll need to implement [[`Hudl.Mjolnir.External.IMetricEvents`]] and set it on [[`CommandContext`]].
 
 ```csharp
 using Hudl.Mjolnir;
