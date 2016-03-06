@@ -36,12 +36,12 @@ Configuration must be initialized on application start. See [[Installing and Con
 
     <sub>Per-bulkhead configuration. `bulkhead-key` is the argument passed to the Command constructor.</sub>
     ```
-    mjolnir.bulkheads.<bulkhead-key>.maxConcurrent=10
+    mjolnir.bulkhead.<bulkhead-key>.maxConcurrent=10
     ```
 
     <sub>System-wide default. Used if a per-bulkhead `maxConcurrent` isn't configured.</sub>
     ```
-    mjolnir.bulkheads.default.maxConcurrent=10
+    mjolnir.bulkhead.default.maxConcurrent=10
     ```
 
 ### Configuring Circuit Breakers
