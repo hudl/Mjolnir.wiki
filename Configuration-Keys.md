@@ -118,7 +118,7 @@ Configuration must be initialized on application start. See [[Installing and Con
 
 ### Other Configuration
 
-- **Global Killswitch** - Mjolnir can be turned off entirely if needed (though it's certainly not recommended). If `isEnabled` is set to `false`, Mjolnir will still do some initial work (like ensuring a single invoke per Command), but will then just execute the Command (calling `Execute()` or `ExecuteAsync()`) instead of passing it through Bulkheads and Circuit Breakers. No timeouts will be applied; a CancellationToken.None will be passed to any method that supports cancellation.
+- **Global Killswitch** - Mjolnir can be turned off entirely if needed (though it's certainly not recommended). If `isEnabled` is set to `false`, Mjolnir will still do some initial work (like ensuring a single invoke per Command), but will then just execute the Command (calling `Execute()` or `ExecuteAsync()`) instead of passing it through Bulkheads and Circuit Breakers. No timeouts will be applied; a `CancellationToken.None` will be passed to any method that supports cancellation.
 
     ```
     mjolnir.isEnabled=true
