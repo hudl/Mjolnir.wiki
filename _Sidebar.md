@@ -7,10 +7,10 @@
 - [[Bulkheads]]
 - [[Circuit Breakers]]
 
-**Resources**
+**Reference**
 - [[Configuration Keys]]
 - [[Command Names]]
 
-**Older Pages**
+**Older Versions**
 
 - [[v2.5.0 and Earlier]]
