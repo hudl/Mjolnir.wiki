@@ -66,4 +66,4 @@ Set `CommandContext.MetricEvents` early on application startup; breakers and bul
 Mjolnir uses SmartThreadPool, but has to package and reference it directly. See [Issue #16](https://github.com/hudl/Mjolnir/issues/16).
 
 =====
-&laquo; [[When to Use]] &bull; [[Commands]] &raquo;
+&laquo; [[Installing and Configuring]] &bull; [[Commands]] &raquo;
