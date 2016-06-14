@@ -26,7 +26,7 @@ class S3FileExistsCommand : SyncCommand<bool>
 
     public override bool Execute(CancellationToken cancellationToken)
     {
-        return _client.FileExists(_bucketName, _fileName);
+        return _client.FileExists(_bucketName, _fileName, cancellationToken);
     }
 }
 ```
@@ -51,7 +51,7 @@ class S3FileExistsAsyncCommand : AsyncCommand<bool>
 
     public override Task<bool> ExecuteAsync(CancellationToken cancellationToken)
     {
-        return _client.FileExistsAsync(_bucketName, _fileName);
+        return _client.FileExistsAsync(_bucketName, _fileName, cancellationToken);
     }
 }
 ```
