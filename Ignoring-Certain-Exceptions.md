@@ -8,4 +8,4 @@ CommandContext.IgnoreExceptions(new HashSet<Type> { typeof(ArgumentException) })
 
 Exception types added via `IgnoreExceptions` will count as successes on their circuit breaker.
 
-An alternative to using this is to explicitly handle these exceptions in your `Command` implementation.
+An alternative to using this is to explicitly handle these exceptions in your `Command`'s `Execute` method and/or perform validation in its constructor.
