@@ -1,8 +1,8 @@
 Commands are the heart of Mjolnir and operate with a fail-fast mentality. They apply [[timeouts|Timeouts and Cancellation]], track and react to errors using [[Circuit Breakers]], and avoid resource exhaustion by using [[Bulkheads]].
 
 You wrap your [[potentially-dangerous code|When to Use]] by extending one of two base classes:
-- [[`SyncCommand`]] for synchronous code
-- [[`AsyncCommand`]] for asynchronous code
+- [`SyncCommand`](blob/master/Hudl.Mjolnir/Command/SyncCommand.cs) for synchronous code
+- [`AsyncCommand`](blob/master/Hudl.Mjolnir/Command/AsyncCommand.cs) for asynchronous code
 
 ### Extending `SyncCommand` or `AsyncCommand`
 
@@ -82,7 +82,7 @@ Any `Exception` thrown from the Execute method will count as a failure to the Ci
 
 ### Invoking a Command
 
-Commands are run by passing them to a [[`CommandInvoker`]]. You can construct a new `CommandInvoker` or use a shared invoker provided by `CommandContext.CommandInvoker`. The default `CommandInvoker` implements an `ICommandInvoker` interface, so it's fairly easy to inject during testing.
+Commands are run by passing them to a [`CommandInvoker`](blob/master/Hudl.Mjolnir/Command/CommandInvoker.cs). You can construct a new `CommandInvoker` or use a shared invoker provided by `CommandContext.CommandInvoker`. The default `CommandInvoker` implements an `ICommandInvoker` interface, so it's fairly easy to inject during testing.
 
 The `Invoke*()` methods on the invoker have two variants targeted at how exceptions should be handled: `Throw` and `Return`.
 - The `Throw` variants will re-throw exceptions that occur during invocation.
