@@ -6,4 +6,4 @@ To to have Mjolnir's circuit breakers ignore certain Exception types, set them a
 CommandContext.IgnoreExceptions(new HashSet<Type> { typeof(ArgumentException) });
 ```
 
-An alternative to using the global whitelist is to explicitly handle these exceptions in your `Command` implementation.
+An alternative to using this global `IgnoreExceptions` is to explicitly handle these exceptions in your `Command` implementation.
