@@ -10,6 +10,7 @@
 **Reference**
 - [[Configuration Keys]]
 - [[Command Names]]
+- [[Ignoring Certain Exceptions]]
 
 **Older Versions**
 
