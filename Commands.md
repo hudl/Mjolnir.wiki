@@ -6,7 +6,7 @@ You wrap your [[potentially-dangerous code|When to Use]] by extending one of two
 
 ### Extending `SyncCommand` or `AsyncCommand`
 
-Here's a (somewhat contrived) example of a synchronous Command that makes an HTTP call to the S3 API to see if a file exists.
+Here's a (somewhat contrived) example of a synchronous Command that makes an HTTP call to Amazon Web Services' S3 API to see if a file exists.
 
 ```csharp
 class S3FileExistsCommand : SyncCommand<bool>
