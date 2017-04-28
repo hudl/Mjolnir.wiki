@@ -6,5 +6,5 @@ After a configured period, the Breaker sends a test operation through. If the op
 
 Several properties of each Circuit Breaker can be configured at runtime. See [[Configuration Keys]] for details.
 
-=====
+***
 &laquo; [[Bulkheads]]
