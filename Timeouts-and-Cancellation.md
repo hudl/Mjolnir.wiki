@@ -45,5 +45,6 @@ There are several places a timeout can be set. Here's the order they're used if 
 
     If none of the timeouts above are set or valid, the default timeout of 2000 milliseconds is used.
 
-=====
+
+***
 &laquo; [[Commands]] &bull; [[Bulkheads]] &raquo;
