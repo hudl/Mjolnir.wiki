@@ -9,5 +9,7 @@ Mjolnir is modeled after Netflix's awesome [Hystrix](https://github.com/Netflix/
 
 See the **Table of Contents** sidebar (on the right) for documentation.
 
-=====
+
+***
+
 [[When to Use]] &raquo;
