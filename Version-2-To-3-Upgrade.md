@@ -1,12 +1,12 @@
 # Upgrade from version 2 to version 3
 
-There are some breaking change with version 3. This is a guide which should help you migrating.
+There are some breaking changes with version 3. This is a guide which should help you migrate.
 
 ## Configuration upgrade ##
 
-With version 3.0 Mjolnir introduces strongly typed config. This replaces string-key based config. New config is represent by `MjolnirConfiguration` class.
+With version 3.0 Mjolnir introduces strongly typed config. This replaces string-key based config. New config is represented by `MjolnirConfiguration` class.
 
-In order to provide the configuration into Mjolnir it is required to pass an object of MjolnirConfiguration class with all configuration values instantiated. We have provided a sample implementation which will read configuration from a json file and reloads configuration when there have been any changes to that file. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs).
+In order to provide the configuration into Mjolnir, it is required to pass an object of MjolnirConfiguration class with all configuration values instantiated. We have provided a sample implementation which will read configuration from a JSON file and reloads configuration when there have been any changes to that file. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs).
 
 For more information about meaning of the configuration go to  [[Configuration Keys]]
 
@@ -44,4 +44,4 @@ MjolnirConfiguration.DefaultBulkheadConfiguration.MaxConcurrent
 
 ### Configuration updates
 
-Mjolnir supports dynamic configuration updates. In order to achieve this it is required to call `NotifyAfterConfigUpdate` method any time config value has been changed.
+Mjolnir supports dynamic configuration updates. In order to achieve this, it is required to call `NotifyAfterConfigUpdate` method any time config value has been changed.
