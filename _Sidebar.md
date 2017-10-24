@@ -13,4 +13,7 @@
 
 **Older Versions**
 
+- [[Version 2 To 3 Upgrade]]
+- [[Version 2 Installing and Configuring]]
+- [[Version 2 Configuration Keys]]
 - [[v2.5.0 and Earlier]]

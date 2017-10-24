@@ -45,3 +45,15 @@ MjolnirConfiguration.DefaultBulkheadConfiguration.MaxConcurrent
 ### Configuration updates
 
 Mjolnir supports dynamic configuration updates. In order to achieve this, it is required to call `NotifyAfterConfigUpdate` method any time config value has been changed.
+
+
+## CommandInvoker creation
+
+Use Dependency Injection mechanism to create and manage a singleton ICommandInvoker throughout an application.
+
+Callers who need static access should consider creating a static singleton wrapper around a single instance of `CommandInvoker`.
+
+## Logging
+
+In Mjolnir 3.0.0 we're removing the hard dependency on log4net, and instead using logging interfaces, giving users of the library the chance to wire up the logging to their preferred implementation. The default implementation in the Mjolnir library is a no-op logger (see DefaultMjolnirLog and DefaultMjolnirLogFactory). Since the primary entry point to the Mjolnir library will be the CommandInvoker, you can pass in your own implementation of the IMjolnirLogFactory here.
+
