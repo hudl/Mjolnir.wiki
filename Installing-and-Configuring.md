@@ -32,7 +32,7 @@ You can also inject a metrics implementation to capture events of importance. We
 
 <sub>*More details are available in the doc comments for `IMetricEvents`.*</sub>
 
-You'll need to implement [`Hudl.Mjolnir.External.IMetricEvents`](../blob/master/Hudl.Mjolnir/External/IMetricEvents.cs) and set it on [`CommandContext`](../blob/master/Hudl.Mjolnir/Command/CommandContext.cs#L310).
+You'll need to implement [`Hudl.Mjolnir.External.IMetricEvents`](../blob/master/Hudl.Mjolnir/External/IMetricEvents.cs) and pass it into CommandInvoker creation.
 
 ```csharp
 using Hudl.Mjolnir;
@@ -40,10 +40,15 @@ using Hudl.Mjolnir.External;
 
 //...
 
-CommandContext.MetricEvents = new MyMetricsHandler();
+var commandInvoker = new CommandInvoker(
+            mjolnirConfiguration,
+            logFactory,
+            metricEvents,
+            breakerExceptionHandler,
+            bulkheadInvoker)
 ```
 
-Set `CommandContext.MetricEvents` early on application startup; breakers and bulkheads will cache their metrics implementations, and won't pick up a new one if you set it after they've been created.
+Use only one instance of command invoker per application. Ideally use Dependency Injection for that.
 
 ***
 &laquo; [[When to Use]] &bull; [[Commands]] &raquo;
