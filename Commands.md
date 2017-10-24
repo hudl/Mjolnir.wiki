@@ -26,7 +26,7 @@ class S3FileExistsCommand : SyncCommand<bool>
 
     public override bool Execute(CancellationToken cancellationToken)
     {
-        return _client.FileExists(_bucketName, _fileName, cancellationToken);
+        return _client.FileExists(_bucketName, _fileName);
     }
 }
 ```
@@ -78,11 +78,10 @@ base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeou
 
 The Execute method is where your critical code goes. A `CancellationToken` is provided for [cooperative cancellation](https://msdn.microsoft.com/en-us/library/dd997364(v=vs.110).aspx) - **it's your responsibility to pass the token down into methods that support it** (like HTTP client calls), or to check for cancellation periodically if you're looping.
 
-Any `Exception` thrown from the Execute method will count as a failure to the Circuit Breaker being used for the Command. If you'd like to omit certain Exception types from being counted, see [[Ignoring Certain Exceptions]]. This is useful for errors like `ArgumentException`s, which aren't typically an I/O error and are more likely a bug in the calling code.
-
 ### Invoking a Command
 
-Commands are run by passing them to a [`CommandInvoker`](blob/master/Hudl.Mjolnir/Command/CommandInvoker.cs). You can construct a new `CommandInvoker` or use a shared invoker provided by `CommandContext.CommandInvoker`. The default `CommandInvoker` implements an `ICommandInvoker` interface, so it's fairly easy to inject during testing.
+Commands are run by passing them to an instance of [`ICommandInvoker`](blob/master/Hudl.Mjolnir/Command/CommandInvoker.cs). Since the default implementation of `CommandInvoker` in the Mjolnir library holds a lot of state information, you should create and use it as a singleton throughout an application. Using a dependency injection framework is an ideal way of achieving that.
+Callers who need static access should consider creating a static singleton wrapper around a single instance of `CommandInvoker`.
 
 The `Invoke*()` methods on the invoker have two variants targeted at how exceptions should be handled: `Throw` and `Return`.
 - The `Throw` variants will re-throw exceptions that occur during invocation.

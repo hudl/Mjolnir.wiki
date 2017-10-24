@@ -22,13 +22,13 @@ You can also inject a metrics implementation to capture events of importance. We
 - EnterBulkhead
 - LeaveBulkhead
 - RejectedByBulkhead
-- BulkheadConfigGauge
+- BulkheadGauge
 - BreakerTripped
 - BreakerFixed
 - RejectedByBreaker
 - BreakerSuccessCount
 - BreakerFailureCount
-- BreakerConfigGauge
+- BreakerGauge
 
 <sub>*More details are available in the doc comments for `IMetricEvents`.*</sub>
 
@@ -44,11 +44,6 @@ CommandContext.MetricEvents = new MyMetricsHandler();
 ```
 
 Set `CommandContext.MetricEvents` early on application startup; breakers and bulkheads will cache their metrics implementations, and won't pick up a new one if you set it after they've been created.
-
-### SmartThreadPool dependency
-
-Mjolnir uses SmartThreadPool, but has to package and reference it directly. See [Issue #16](https://github.com/hudl/Mjolnir/issues/16).
-
 
 ***
 &laquo; [[When to Use]] &bull; [[Commands]] &raquo;
