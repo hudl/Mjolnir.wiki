@@ -1,26 +1,16 @@
 Installation is fairly minimal - just grab Hudl.Mjolnir from [nuget.org](http://www.nuget.org) using your Package Manager GUI or Console.
 
-Mjolnir needs you to specify a configuration provider. The `ConfigurableValue`s within the app all have sensible defaults, but you'll want to adjust them after observing how your application behaves.
+Mjolnir needs you to instantiate a `MjolnirConfiguration` file with correct values. The `MjolnirConfiguration`s within the app all have sensible defaults, but you'll want to adjust them after observing how your application behaves.
 
 ### Initializing the Default File Configuration Provider
 
-Mjolnir ships with a configuration provider implementation that can read configuration values from a file; set the provider on application startup (before you use any Commands):
+Mjolnir expects an instance of MjolnirConfiguration class to be provided. Values in this class configure behavior of the library.
 
-```csharp
-using Hudl.Config;
+We have provided a sample implementation of configuration provider which will read configuration from a JSON file and reloads configuration when there have been any changes to that file. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs).
 
-//...
+Sample JSON file can be found [here](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/test.json)
 
-ConfigProvider.UseProvider(new FileConfigurationProvider(@"c:\path\to", "config-file.txt"));
-```
-
-Configuration file contents are just `Key=Value` pairs, e.g.:
-
-```
-mjolnir.foo.bar.baz=5000
-```
-
-See [[Configuration Keys]] for available timeout, bulkhead, breaker, and other keys.
+See [[Configuration]] for available timeout, bulkhead, breaker, and other configurations.
 
 If you don't set a configuration provider, default values (defined in the code) will be used for everything in Mjolnir (which isn't ideal, because you'll want to tune components and commands for your application).
 

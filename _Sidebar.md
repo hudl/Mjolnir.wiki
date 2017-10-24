@@ -8,7 +8,7 @@
 - [[Circuit Breakers]]
 
 **Reference**
-- [[Configuration Keys]]
+- [[Configuration]]
 - [[Command Names]]
 - [[Ignoring Certain Exceptions]]
 

@@ -8,7 +8,7 @@ With version 3.0 Mjolnir introduces strongly typed config. This replaces string-
 
 In order to provide the configuration into Mjolnir, it is required to pass an object of MjolnirConfiguration class with all configuration values instantiated. We have provided a sample implementation which will read configuration from a JSON file and reloads configuration when there have been any changes to that file. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs).
 
-For more information about meaning of the configuration go to  [[Configuration Keys]]
+For more information about meaning of the configuration go to  [[Configuration]]
 
 ### Mapping
 

@@ -10,7 +10,7 @@ Bulkheads are implemented using a counting semaphore. [[Prior versions|v2.5.0 an
 
 ### Configuration
 
-Several properties of each Bulkhead can be configured at runtime. See [[Configuration Keys]] for details.
+Several properties of each Bulkhead can be configured at runtime. See [[Configuration]] for details.
 
 ***
 &laquo; [[Timeouts and Cancellation]] &bull; [[Circuit Breakers]] &raquo;

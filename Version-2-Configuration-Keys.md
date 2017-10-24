@@ -1,5 +1,4 @@
-
-**IMPORTANT** This is documentation for versions 2.x and earlier. For the newest version see: [[Configuration Keys]]
+**IMPORTANT** This is documentation for versions 2.x and earlier. For the newest version see: [[Configuration]]
 
 The configuration must be initialized on application start. See [[Installing and Configuring]].
 

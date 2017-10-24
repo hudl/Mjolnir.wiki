@@ -68,7 +68,7 @@ base(string group, string isolationKey, TimeSpan defaultTimeout)
 base(string group, string breakerKey, string bulkheadKey, TimeSpan defaultTimeout)
 ```
 
-- `group` is a logical grouping, and doesn't have much bearing on functionality. It's used in configuration keys and logging, and mainly helps namespace Commands as an identifier. Most of the time, all Commands in a package or domain will share the same group (in this case, `"s3"`).
+- `group` is a logical grouping, and doesn't have much bearing on functionality. It's used in Configuration and logging, and mainly helps namespace Commands as an identifier. Most of the time, all Commands in a package or domain will share the same group (in this case, `"s3"`).
 - `breakerKey` is how you group sets of Commands together under the same breaker. Commands using the same breaker will use the same error counters and state, and will essentially "fail together" when the Circuit Breaker trips. It makes sense to group Commands that share the same dependencies together.
 - `bulkheadKey` is similar to `breakerKey`, but for Bulkheads. Commands in the same Bulkhead will "fail together" when the Bulkhead is full.
 - `isolationKey` lets you use the same key for both the `breakerKey` and `bulkheadKey`. This is fairly common.

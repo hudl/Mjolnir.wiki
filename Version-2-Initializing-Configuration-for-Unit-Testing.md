@@ -1,3 +1,5 @@
+This is documentation for old version. For version 3 and newer `MjolnirConfiguration` is injectable.
+
 Some parts of Mjolnir aren't (yet) easily injected - [configuration](https://github.com/hudl/Mjolnir#installing--configuring) is one.
 
 Commands [assume](https://github.com/hudl/Mjolnir/blob/master/Hudl.Mjolnir/Command/Command.cs#L39) that configuration has been initialized and is available, but the out-of-the-box `ConfigProvider` implementation doesn't automatically get set (and is by default `null`).

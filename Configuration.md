@@ -1,7 +1,7 @@
 ## Using configuration
 
 From version 3.0.0 Mjolnir supports strongly typed configuration. See [MjolnirConfiguration](https://github.com/hudl/Mjolnir/blob/master/src/Hudl.Mjolnir/Config/MjolnirConfiguration.cs) file.
-For the previous version of the documentation see: [[Configuration Keys Version 2]]
+For the previous version of the documentation see: [[Configuration Version 2]]
 
 Configuration should be initialized on application start. See [[Installing and Configuring]]. Configuration setting can 
  be changed later see [Updating configuration](https://github.com/hudl/Mjolnir/wiki/Configuration-Keys#updating-configuration).
