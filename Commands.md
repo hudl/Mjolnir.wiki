@@ -1,8 +1,8 @@
 Commands are the heart of Mjolnir and operate with a fail-fast mentality. They apply [[timeouts|Timeouts and Cancellation]], track and react to errors using [[Circuit Breakers]], and avoid resource exhaustion by using [[Bulkheads]].
 
 You wrap your [[potentially-dangerous code|When to Use]] by extending one of two base classes:
-- [`SyncCommand`](blob/master/Hudl.Mjolnir/Command/SyncCommand.cs) for synchronous code
-- [`AsyncCommand`](blob/master/Hudl.Mjolnir/Command/AsyncCommand.cs) for asynchronous code
+- [`SyncCommand`](../blob/master/src/Hudl.Mjolnir/Command/SyncCommand.cs) for synchronous code
+- [`AsyncCommand`](../blob/master/src/Hudl.Mjolnir/Command/AsyncCommand.cs) for asynchronous code
 
 ### Extending `SyncCommand` or `AsyncCommand`
 
@@ -80,7 +80,7 @@ The Execute method is where your critical code goes. A `CancellationToken` is pr
 
 ### Invoking a Command
 
-Commands are run by passing them to an instance of [`ICommandInvoker`](blob/master/Hudl.Mjolnir/Command/CommandInvoker.cs). Since the default implementation of `CommandInvoker` in the Mjolnir library holds a lot of state information, you should create and use it as a singleton throughout an application. Using a dependency injection framework is an ideal way of achieving that.
+Commands are run by passing them to an instance of [`ICommandInvoker`](../blob/master/src/Hudl.Mjolnir/Command/CommandInvoker.cs). Since the default implementation of `CommandInvoker` in the Mjolnir library holds a lot of state information, you should create and use it as a singleton throughout an application. Using a dependency injection framework is an ideal way of achieving that.
 Callers who need static access should consider creating a static singleton wrapper around a single instance of `CommandInvoker`.
 
 The `Invoke*()` methods on the invoker have two variants targeted at how exceptions should be handled: `Throw` and `Return`.
