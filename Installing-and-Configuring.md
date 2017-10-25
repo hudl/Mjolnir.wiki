@@ -42,6 +42,7 @@ You'll need to implement [`Hudl.Mjolnir.External.IMetricEvents`](../blob/master/
 using Hudl.Mjolnir;
 using Hudl.Mjolnir.External;
 
+IMetricEvents metricEvents = new MyImplementationOfMetricEvents(/* ... */);
 //...
 
 var commandInvoker = new CommandInvoker(
