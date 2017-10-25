@@ -12,7 +12,7 @@ The `IStats` interface and implementations are removed. The preferred replacemen
 ## Configuration upgrade ##
 The dependency on the Hudl.Config nuget package has been removed, to help with encapsulation and dependency resolution. 
 
-Version 3.0.0 of Mjolnir introduces strongly typed config, replacing the string-key based config from v2.*. New config is represented by [`MjolnirConfiguration`](src/Hudl.Mjolnir/Config/MjolnirConfiguration.cs) class.
+Version 3.0.0 of Mjolnir introduces strongly typed config, replacing the string-key based config from v2.*. New config is represented by [`MjolnirConfiguration`](../blob/master/src/Hudl.Mjolnir/Config/MjolnirConfiguration.cs) class.
 
 In order to configure Mjolnir you're required to pass an instance of the `MjolnirConfiguration` class with all configuration values attached to the appropriate properties of the class. We have provided a sample implementation which will read configuration from a JSON file and reloads configuration when there have been any changes to that file. See [ExampleJsonConfigProvider](https://github.com/hudl/Mjolnir/blob/master/tests/unit/Hudl.Mjolnir.Tests/Configuration/Helpers/ExampleJsonConfigProvider.cs).
 
