@@ -97,5 +97,16 @@ In Mjolnir 3.0.0 we're removing the hard dependency on log4net, and instead usin
 ## Hudl.Mjolnir.Attributes
 Removed Hudl.Mjolnir.Attributes and the reflective proxying helper classes. Clients can re-implement these if desired, but this 1) removes a dependency on Castle.Core, and 2) though convenient, fosters a pattern (using attributes) that makes code hard to unit test. We may bring this back in the future if it's needed, but if we do it'll be as a separate library instead of built into Mjolnir proper. 
 
+## Exceptions
+The following `Command*` exceptions have been removed:
+* `Hudl.Mjolnir.Command` **`CommandCancelledException`**
+* `Hudl.Mjolnir.Command` **`CommandFailedException`**
+* `Hudl.Mjolnir.Command` **`CommandRejectedException`**
+* `Hudl.Mjolnir.Command` **`CommandTimeoutException`**
 
+Where in version 2.6.* these exceptions were thrown by calls through the CommandInvoker, in v3.0.0 there are only 4 types of exception that could be thrown.
+1. A custom exception that is throw by your own implementation of `(Async/Sync)Command` 
+2. `OperationCanceledException`, which will be thrown for a timeout or cancellation of a command. 
+3. `CircuitBreakerRejectedException`, thrown when the command circuit breaker has been tripped. 
+4. `BulkheadRejectedException`, thrown when the command's bulkhead is overloaded with too many concurrent calls.
 
