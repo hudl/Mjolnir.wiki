@@ -3,8 +3,8 @@ Installation is fairly minimal - just grab Hudl.Mjolnir from [nuget.org](http://
 **NOTE: Mjolnir v3.0.0 targets netstandard1.6, meaning it can be used in a .NET Core application at v1.0.0 or above. It can also be used with the .NET framework v4.6.1 and above - see MS docs on [.NET Standard](https://docs.microsoft.com/en-us/dotnet/standard/net-standard). If your application is not compatible with .NET Standard v1.6 or above then consider using Mjolnir v2.6**
 
 ### Initializing the Default CommandInvoker
-The entrypoint to Mjolnir is through the [`ICommandInvoker`](src/Hudl.Mjolnir/Command/ICommandInvoker.cs) interface - it's what executes Mjolnir commands! The library has a default 
-implementation, [`CommandInvoker`](src/Hudl.Mjolnir/Command/ICommandInvoker.cs), which we recommend instantiating as a singleton for your application. 
+The entrypoint to Mjolnir is through the [`ICommandInvoker`](../src/Hudl.Mjolnir/Command/ICommandInvoker.cs) interface - it's what executes Mjolnir commands! The library has a default 
+implementation, [`CommandInvoker`](../src/Hudl.Mjolnir/Command/ICommandInvoker.cs), which we recommend instantiating as a singleton for your application. 
 
 #### Configuring the CommandInvoker - MjolnirConfiguration
 The `CommandInvoker` expects an instance of the `MjolnirConfiguration` class to be provided to it's constructor. Values in this class configure behavior of the library. See [[Configuration]] for more information on configuring timeouts, bulkhead and breaker behavior.
