@@ -91,7 +91,7 @@ The `Invoke*()` methods on the invoker have two variants targeted at how excepti
 
 <sub>*Synchronous Command, errors re-thrown.*</sub>
 ```csharp
-var invoker = new CommandInvoker()
+var invoker = new CommandInvoker(...)
 var command = new S3FileExistsCommand(_client, "static-content", "foo.txt");
 
 var exists = invoker.InvokeThrow(command);
@@ -99,7 +99,7 @@ var exists = invoker.InvokeThrow(command);
 
 <sub>*Synchronous Command, errors wrapped.*</sub>
 ```csharp
-var invoker = new CommandInvoker()
+var invoker = new CommandInvoker(...)
 var command = new S3FileExistsCommand(_client, "static-content", "foo.txt");
 
 var result = invoker.InvokeReturn(command);
@@ -115,7 +115,7 @@ else
 
 <sub>*Asynchronous Command, errors re-thrown.*</sub>
 ```csharp
-var invoker = new CommandInvoker()
+var invoker = new CommandInvoker(...)
 var command = new S3FileExistsAsyncCommand(_client, "static-content", "foo.txt");
 
 var exists = await invoker.InvokeThrowAsync(command);
@@ -123,7 +123,7 @@ var exists = await invoker.InvokeThrowAsync(command);
 
 <sub>*Asynchronous Command, errors wrapped.*</sub>
 ```csharp
-var invoker = new CommandInvoker()
+var invoker = new CommandInvoker(...)
 var command = new S3FileExistsAsyncCommand(_client, "static-content", "foo.txt");
 
 var result = await invoker.InvokeReturnAsync(command);
