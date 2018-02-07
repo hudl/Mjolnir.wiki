@@ -33,7 +33,7 @@ mjolnir.useCircuitBreakers -> MjolnirConfiguration.UseCircuitBreakers
 MjolnirConfiguration.DefaultCommandConfiguration.Timeout
 
 // configured command timeouts
-mjolnir.command.<command-name>.Timeout -> MjolnirConfiguration.CommandConfigurations[<command-name>].Timeout 
+command.<command-name>.Timeout -> MjolnirConfiguration.CommandConfigurations[<command-name>].Timeout 
 ```
 #### Bulkheads
 ```
