@@ -29,8 +29,8 @@ mjolnir.useCircuitBreakers -> MjolnirConfiguration.UseCircuitBreakers
 ```
 #### Command Timeouts
 ```
-// Fallback default command timeout
-mjolnir.commandTimeout -> MjolnirConfiguration.DefaultCommandConfiguration.Timeout
+// Fallback default command timeout (A new key)
+MjolnirConfiguration.DefaultCommandConfiguration.Timeout
 
 // configured command timeouts
 mjolnir.command.<command-name>.Timeout -> MjolnirConfiguration.CommandConfigurations[<command-name>].Timeout 
