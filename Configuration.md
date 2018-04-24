@@ -54,6 +54,16 @@ An instance of MjolnirConfiguration class should be treated as a singleton and i
     ```
     MjolnirConfiguration.DefaultBulkheadConfiguration.MaxConcurrent = 10
     ```
+- **Metrics Only** 
+    Setting the following config for a Bulkhead would put it into metrics only mode. Doing so will effectively turn Bulkheads off, however they continue to monitor executions in a "silent" mode. You still get IMetrics invocations when bulkheads would have been rejected, however the command being executed would not actually be rejected. 
+    More information is mentioned in the inline docs [here](../blob/master/src/Hudl.Mjolnir/Config/BulkheadConfiguration.cs). 
+    ```
+    MjolnirConfiguration.BulkheadConfigurations[<bulkhead-key>].MetricsOnly = true
+    ``` 
+    You can also apply this globally, which overrides any bulkheads put in MetricsOnly mode through a config such as the one above. 
+    ```
+    MjolnirConfiguration.DefaultBulkheadConfiguration.MetricsOnly = true
+    ```
 
 ### Configuring Circuit Breakers
 

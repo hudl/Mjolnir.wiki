@@ -37,6 +37,7 @@ Though not a required parameter to the `CommandInvoker` constructor, you can als
 <sub>*More details are available in the doc comments for `IMetricEvents`.*</sub>
 
 You'll need to implement [`Hudl.Mjolnir.External.IMetricEvents`](../blob/master/src/Hudl.Mjolnir/External/IMetricEvents.cs) and pass it into CommandInvoker creation.
+Mjolnir has an implementation of `IMetricEvent` built in with [`Hudl.Mjolnir.Events.GaugeLogMetrics`](../blob/master/src/Hudl.Mjolnir/Events/GaugeLogMetrics.cs) which gives you the ability to use logs for metrics.
 
 #### Ignoring certain exception types - IBreakerExceptionHandler
 Exceptions from executed commands will cause Mjolnir to mark the command as a failure and this failure will contribute to tripping the circuit breaker for that command. You can supply an implementation of [`IBreakerExceptionHandler`](../blob/master/src/Hudl.Mjolnir/External/IBreakerExceptionHandler.cs) to the `CommandInvoker` which will allow you to ignore certain exception types. A default implementation exists in the library - [`IgnoredExceptionHandler`](../blob/master/src/Hudl.Mjolnir/Breaker/IgnoredExceptionHandler.cs).    
