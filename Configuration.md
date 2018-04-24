@@ -62,7 +62,7 @@ An instance of MjolnirConfiguration class should be treated as a singleton and i
     ``` 
     You can also apply this globally, which overrides any bulkheads put in MetricsOnly mode through a config such as the one above. 
     ```
-    MjolnirConfiguration.DefaultBulkheadConfiguration.MetricsOnly = true
+    MjolnirConfiguration.BulkheadMetricsOnly = true
     ```
 
 ### Configuring Circuit Breakers
